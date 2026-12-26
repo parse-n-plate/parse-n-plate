@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useRef, useState } from "react";
+import { useCallback, useRef, useState, type ReactNode } from "react";
 import dynamic from "next/dynamic";
 import Link from "next/link";
 import { motion, useReducedMotion, useScroll, useTransform, type MotionStyle } from "motion/react";
@@ -149,7 +149,13 @@ const HEADER_LINK =
  * Without accounts, the page invites people straight into the app. With accounts,
  * the header's sign-in link is the way in, so this renders nothing.
  */
-function PrimaryCta({ className }: { className?: string }) {
+function PrimaryCta({
+  className,
+  children = PRODUCT_COPY.ctaButton,
+}: {
+  className?: string;
+  children?: ReactNode;
+}) {
   const { inApp, loading } = useAppAccess();
   if (accountsEnabled) return null;
   if (loading) {
@@ -162,9 +168,7 @@ function PrimaryCta({ className }: { className?: string }) {
       </Link>
     );
   }
-  return (
-    <TryItNowButton className={cn(PRIMARY_CTA, className)}>{PRODUCT_COPY.ctaButton}</TryItNowButton>
-  );
+  return <TryItNowButton className={cn(PRIMARY_CTA, className)}>{children}</TryItNowButton>;
 }
 
 function NoteSegments({ segments }: { segments: CopySegment[] }) {
@@ -262,6 +266,7 @@ export function ProductHomepage({
           <p className="mt-6 max-w-[30rem] text-balance font-sans text-lg leading-8 text-stone-500 dark:text-stone-400">
             {PRODUCT_COPY.homepageSub}
           </p>
+          <PrimaryCta className="mt-8">{PRODUCT_COPY.heroCta}</PrimaryCta>
         </section>
 
         {draft.homeCooks && (
