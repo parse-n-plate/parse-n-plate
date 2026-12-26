@@ -49,7 +49,7 @@ export const PRODUCT_FEATURES: ProductFeature[] = [
 ];
 
 export const PRODUCT_COPY = {
-  homepageSub: "One place for every recipe you find online. Clean ingredients, clear steps.",
+  homepageSub: "A free home for every recipe you find online. Clean ingredients, clear steps.",
   // "\n" marks a deliberate line break; headings render with whitespace-pre-line.
   previewHeading: "Ingredients and steps,\nnothing else.",
   featuresHeading: "Cook from the recipe,\nnot the blog post",
