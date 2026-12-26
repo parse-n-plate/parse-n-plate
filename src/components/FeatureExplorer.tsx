@@ -6,12 +6,9 @@ import AltArrowDown from "@solar-icons/react/csr/arrows/AltArrowDown";
 import AltArrowLeft from "@solar-icons/react/csr/arrows/AltArrowLeft";
 import AltArrowRight from "@solar-icons/react/csr/arrows/AltArrowRight";
 import CloseCircle from "@solar-icons/react/csr/ui/CloseCircle";
-import Gift from "@solar-icons/react/csr/ui/Gift";
-import Heart from "@solar-icons/react/csr/like/Heart";
 import LinkRound from "@solar-icons/react/csr/text-formatting/LinkRound";
 import NotesMinimalistic from "@solar-icons/react/csr/notes/NotesMinimalistic";
 import PenNewSquare from "@solar-icons/react/csr/messages/PenNewSquare";
-import Plain from "@solar-icons/react/csr/messages/Plain";
 import Share from "@solar-icons/react/csr/ui/Share";
 import Ruler from "@solar-icons/react/csr/tools/Ruler";
 import UsersGroupRounded from "@solar-icons/react/csr/users/UsersGroupRounded";
@@ -29,10 +26,7 @@ const FEATURE_ICONS: Record<FeatureId, typeof LinkRound> = {
   servings: UsersGroupRounded,
   units: Ruler,
   "prep-notes": NotesMinimalistic,
-  free: Gift,
   edit: PenNewSquare,
-  share: Plain,
-  favorites: Heart,
   link: Share,
 };
 
@@ -586,7 +580,7 @@ function ShowMoreList() {
         }}
         className="mx-auto mt-6 flex min-h-11 items-center gap-1.5 rounded-full bg-stone-100 px-5 font-sans text-[15px] font-medium text-stone-800 transition-none hover:bg-stone-200 dark:bg-stone-800 dark:text-stone-100 dark:hover:bg-stone-700"
       >
-        {expanded ? "Show less" : "Show all nine"}
+        {expanded ? "Show less" : `Show all ${PRODUCT_FEATURES.length}`}
         <AltArrowDown size={16} aria-hidden className={cn(expanded && "rotate-180")} />
       </button>
     </div>
@@ -597,8 +591,8 @@ const [LEAD, ...SUPPORTING] = PRODUCT_FEATURES;
 const HAIRLINE = "border-stone-200 dark:border-stone-800";
 
 /**
- * One bordered board: a leading feature across the top, the other eight in pairs below it.
- * On phones the eight become a row to swipe inside the same border, so the page stays short.
+ * One bordered board: a leading feature across the top, the rest in pairs below it, with an
+ * odd last one across the full width. On phones the rest become a row to swipe inside the same border, so the page stays short.
  */
 function BoardLayout() {
   const desktop = useMediaQuery(DESKTOP);
@@ -622,15 +616,19 @@ function BoardLayout() {
           HAIRLINE
         )}
       >
-        {SUPPORTING.map((feature) => (
+        {SUPPORTING.map((feature, index) => (
           <li
             key={feature.id}
             className={cn(
-              "w-[86%] shrink-0 snap-start border-r p-2.5 last:border-r-0 md:w-auto md:even:border-r-0 md:[&:nth-child(n+3)]:border-t",
+              "w-[86%] shrink-0 snap-start border-r p-2.5 last:border-r-0 md:w-auto md:even:border-r-0 md:[&:nth-child(n+3)]:border-t md:last:odd:col-span-2",
               HAIRLINE
             )}
           >
-            <FeatureThumbnail id={feature.id} className="h-[330px] rounded-[10px] md:h-[360px]" />
+            <FeatureThumbnail
+              id={feature.id}
+              wide={desktop && index === SUPPORTING.length - 1 && index % 2 === 0}
+              className="h-[330px] rounded-[10px] md:h-[360px]"
+            />
             <BoardCaption feature={feature} />
           </li>
         ))}

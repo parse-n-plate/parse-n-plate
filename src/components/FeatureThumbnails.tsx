@@ -1,10 +1,8 @@
 "use client";
 
 import { useEffect, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
-import { AnimatePresence, motion, useInView, useReducedMotion } from "motion/react";
-import { SearchIcon } from "lucide-react";
+import { motion, useInView, useReducedMotion } from "motion/react";
 import Alarm from "@solar-icons/react/csr/time/Alarm";
-import { HeartButton } from "@/components/HeartButton";
 import { IngredientList } from "@/components/IngredientList";
 import { ServingsAdjuster } from "@/components/ServingsAdjuster";
 import { RecipeSection } from "@/components/shared/recipe-section";
@@ -175,14 +173,6 @@ export function Sticker({ src, className }: { src: string; className?: string })
     />
   );
 }
-
-/** Invented recipes and sites, so no picture names a real one. */
-const LIBRARY: { title: string; site: string; food: Food }[] = [
-  { title: "Miso Salmon", site: "misoandmarrow.com", food: "salmon" },
-  { title: "Banana Bread", site: "butterandthyme.kitchen", food: "loaf" },
-  { title: "Lemon Orzo Soup", site: "bigpotlittlepot.com", food: "soup" },
-  { title: "Crispy Potato Tacos", site: "saucytuesday.com", food: "taco" },
-];
 
 /** A piece of the app lifted onto the sky. */
 export function Surface({ children, className }: { children: ReactNode; className?: string }) {
@@ -605,69 +595,6 @@ function PrepNotesShot({ className }: { className?: string }) {
   );
 }
 
-/* ── Free, no account: the recipe library, in a browser ── */
-
-const FREE_BEATS = [900] as const;
-
-function FreeShot({ className }: { className?: string }) {
-  return (
-    <Shot beats={FREE_BEATS} className={className}>
-      {(step) => (
-        <Surface className="-right-16 left-7 top-10 h-[460px] overflow-hidden md:[zoom:1.15]">
-          <div className="flex h-11 items-center gap-1.5 bg-stone-100 px-4 dark:bg-stone-800">
-            {[0, 1, 2].map((dot) => (
-              <span key={dot} className="size-2.5 rounded-full bg-stone-300 dark:bg-stone-600" />
-            ))}
-            <span className="ml-3 flex-1 rounded-md bg-white px-3 py-1 text-[13px] text-stone-500 dark:bg-stone-900 dark:text-stone-400">
-              mizen.recipes
-            </span>
-          </div>
-          <div className="px-5">
-            <div className="flex gap-6 border-b border-stone-200 pt-4 text-sm font-medium dark:border-stone-800">
-              <span className="-mb-px border-b-2 border-stone-900 pb-3 dark:border-stone-100">
-                All recipes
-              </span>
-              <span className="pb-3 text-stone-500 dark:text-stone-400">Favorites</span>
-            </div>
-            <p className="pb-1 pt-4 text-xs font-medium text-stone-400 dark:text-stone-500">
-              This week
-            </p>
-            <AnimatePresence initial={false}>
-              {step > 0 && (
-                <motion.div
-                  key="new"
-                  initial={{ height: 0, opacity: 0 }}
-                  animate={{ height: "auto", opacity: 1 }}
-                  exit={{ height: 0, opacity: 0, transition: { duration: 0 } }}
-                  transition={{ duration: 0.45, ease: EASE }}
-                  className="overflow-hidden"
-                >
-                  <LibraryRow {...LIBRARY[0]} />
-                </motion.div>
-              )}
-            </AnimatePresence>
-            {LIBRARY.slice(1).map((recipe) => (
-              <LibraryRow key={recipe.title} {...recipe} />
-            ))}
-          </div>
-        </Surface>
-      )}
-    </Shot>
-  );
-}
-
-function LibraryRow({ title, site, food }: (typeof LIBRARY)[number]) {
-  return (
-    <div className="flex items-center gap-3 py-2.5">
-      <FoodIcon food={food} className="size-7" />
-      <span className="flex flex-col whitespace-nowrap">
-        <span className="font-serif text-base font-semibold leading-snug">{title}</span>
-        <span className="text-xs text-stone-400 dark:text-stone-500">{site}</span>
-      </span>
-    </div>
-  );
-}
-
 /* ── Make it your own: the Edit recipe form ── */
 
 const EDIT_TEXT = ", diced";
@@ -706,104 +633,22 @@ function EditShot({ className }: { className?: string }) {
   );
 }
 
-/* ── Share it with friends: pick people, then send the recipe as a picture ── */
-
-const SHARE_BEATS = [700, 1200, 2000] as const;
-/** Invented friends. The first two get picked. */
-const FRIENDS = [
-  { name: "Maya", color: "bg-[#ff8a65]" },
-  { name: "Leo", color: "bg-[#5bbf6a]" },
-  { name: "June", color: "bg-[#b78bf0]" },
-  { name: "Theo", color: "bg-[#f2b632]" },
-];
-
-function ShareShot({ className }: { className?: string }) {
-  return (
-    <Shot beats={SHARE_BEATS} fade={false} className={className}>
-      {(step) => {
-        const sent = step >= SHARE_BEATS.length;
-        return (
-          <div className="absolute left-1/2 top-6 h-[420px] w-[256px] -translate-x-1/2 rounded-[34px] bg-[#171412] p-2.5 font-sans text-[#fff] shadow-[0_28px_50px_-18px_rgba(14,62,110,0.65)] md:w-[292px]">
-            <div className="relative h-[138px] overflow-hidden rounded-[26px] bg-[linear-gradient(#ffd9a0,#ff9d6e)] md:h-[180px]">
-              <Sticker
-                src={foodSrc("taco")}
-                className="absolute left-1/2 top-2 size-[96px] -translate-x-1/2 -rotate-6 md:size-[130px]"
-              />
-              <span className="absolute bottom-3 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full bg-[#171412]/80 px-3.5 py-1.5 font-serif text-[14px] font-semibold">
-                Crispy Potato Tacos
-              </span>
-            </div>
-            <div className="mt-3 flex justify-center">
-              <motion.span
-                animate={{ scale: sent ? [1, 0.88, 1] : 1 }}
-                transition={{ duration: 0.3 }}
-                className={cn(
-                  "flex size-[52px] items-center justify-center rounded-full",
-                  step > 0 ? "bg-[var(--color-blue)]" : "bg-[#fff]/20"
-                )}
-              >
-                <LineIcon>
-                  {sent ? (
-                    <path d="m5 12.5 4.5 4.5L19 7.5" />
-                  ) : (
-                    <>
-                      <path d="m22 2-7 20-4-9-9-4Z" />
-                      <path d="M22 2 11 13" />
-                    </>
-                  )}
-                </LineIcon>
-              </motion.span>
-            </div>
-            <ul className="mt-3 flex justify-between px-3">
-              {FRIENDS.map(({ name, color }, index) => {
-                const picked = index < Math.min(step, 2);
-                return (
-                  <li key={name} className="flex w-12 flex-col items-center gap-1.5">
-                    <span
-                      className={cn(
-                        "flex size-11 items-center justify-center rounded-full border-2 p-[3px]",
-                        picked ? "border-[var(--color-blue)]" : "border-transparent"
-                      )}
-                    >
-                      <span
-                        className={cn(
-                          "flex size-full items-center justify-center rounded-full text-[15px] font-semibold text-[#171412]",
-                          color
-                        )}
-                      >
-                        {name[0]}
-                      </span>
-                    </span>
-                    <span
-                      className={cn(
-                        "text-xs font-medium",
-                        picked ? "text-[#fff]" : "text-[#fff]/60"
-                      )}
-                    >
-                      {name}
-                    </span>
-                  </li>
-                );
-              })}
-            </ul>
-          </div>
-        );
-      }}
-    </Shot>
-  );
-}
-
 /* ── Send a Mizen link: the share button, then the link in a chat ── */
 
 const LINK_BEATS = [700, 1700] as const;
 
-function LinkShot({ className }: { className?: string }) {
+function LinkShot({ className, wide }: ShotProps) {
   return (
     <Shot
       beats={LINK_BEATS}
       className={className}
       front={(step) => (
-        <div className="absolute left-7 top-6 flex items-center gap-2.5 md:left-9">
+        <div
+          className={cn(
+            "absolute left-7 top-6 flex items-center gap-2.5 md:left-9",
+            wide && "md:left-[calc(20%-28px)]"
+          )}
+        >
           <motion.span
             animate={{ scale: step === 1 ? [1, 0.88, 1] : 1 }}
             transition={{ duration: 0.25 }}
@@ -827,7 +672,12 @@ function LinkShot({ className }: { className?: string }) {
       )}
     >
       {(step) => (
-        <Surface className="-right-10 left-12 top-[58px] h-[460px] pl-5 pr-14 pt-9 md:left-[72px] md:pl-7">
+        <Surface
+          className={cn(
+            "-right-10 left-12 top-[58px] h-[460px] pl-5 pr-14 pt-9 md:left-[72px] md:pl-7",
+            wide && "md:left-[20%] md:right-[20%] md:pr-7"
+          )}
+        >
           <p className="w-fit whitespace-nowrap rounded-[18px] rounded-bl-[6px] bg-stone-100 px-4 py-2.5 text-[15px] dark:bg-stone-800">
             What was in that soup?
           </p>
@@ -874,82 +724,6 @@ function LineIcon({ children }: { children: ReactNode }) {
   );
 }
 
-/* ── Favorites and search: the ⌘K palette and the favorite button ── */
-
-const SEARCH_BEATS = [600, 720, 840, 960, 1080, 1200, 2000] as const;
-const SEARCHABLE: { title: string; food: Food }[] = [
-  { title: "Smoky Chickpea Stew", food: "stew" },
-  { title: "Crispy Potato Tacos", food: "taco" },
-  { title: "Chicken Pot Pie", food: "pie" },
-  { title: "Chickpea Curry", food: "curry" },
-];
-
-function FavoritesShot({ className }: { className?: string }) {
-  return (
-    <Shot
-      beats={SEARCH_BEATS}
-      className={className}
-      front={(step) => {
-        const saved = step >= SEARCH_BEATS.length;
-        return (
-          <motion.div
-            initial={false}
-            animate={{ scale: saved ? [1, 1.12, 1] : 1 }}
-            transition={{ duration: 0.4, ease: EASE }}
-            className="absolute bottom-4 right-5 flex size-[76px] md:bottom-9 md:right-10 md:size-[92px] items-center justify-center rounded-full bg-white shadow-[0_24px_44px_-12px_rgba(14,62,110,0.55)] dark:bg-stone-800"
-          >
-            <span className="flex [zoom:1.8] md:[zoom:2.2]">
-              <HeartButton
-                isFavorite={saved}
-                saving={false}
-                unsaving={false}
-                onSave={noop}
-                onUnsave={noop}
-              />
-            </span>
-          </motion.div>
-        );
-      }}
-    >
-      {(step) => {
-        const query = "chickp".slice(0, step);
-        const matches = SEARCHABLE.filter(({ title }) => title.toLowerCase().includes(query));
-        return (
-          <>
-            <Surface className="-right-14 left-7 top-9 h-[460px] md:[zoom:1.2]">
-              <div className="flex h-14 items-center gap-2 border-b border-border px-4 text-base">
-                <SearchIcon className="size-5 shrink-0 text-muted-foreground" />
-                <span>
-                  {query}
-                  <Caret />
-                  {!query && <span className="text-muted-foreground">Search or paste a URL</span>}
-                </span>
-              </div>
-              <div className="p-2">
-                <p className="px-2 py-1.5 text-xs font-medium text-muted-foreground">
-                  {query ? "Recipes" : "Recent"}
-                </p>
-                {matches.map(({ title, food }, index) => (
-                  <div
-                    key={title}
-                    className={cn(
-                      "flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm",
-                      index === 0 && "bg-accent text-accent-foreground"
-                    )}
-                  >
-                    <FoodIcon food={food} />
-                    <span className="whitespace-nowrap font-medium">{title}</span>
-                  </div>
-                ))}
-              </div>
-            </Surface>
-          </>
-        );
-      }}
-    </Shot>
-  );
-}
-
 /** Set inside the text it follows, so it sits right after the last letter on the same line. */
 export function Caret() {
   return (
@@ -962,10 +736,7 @@ const SHOTS: Record<ProductFeature["id"], (props: ShotProps) => ReactNode> = {
   servings: ServingsShot,
   units: UnitsShot,
   "prep-notes": PrepNotesShot,
-  free: FreeShot,
   edit: EditShot,
-  share: ShareShot,
-  favorites: FavoritesShot,
   link: LinkShot,
 };
 

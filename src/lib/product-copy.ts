@@ -9,16 +9,7 @@ export const MIZEN_SELF_HOST_GUIDE_URL = `${MIZEN_REPO_URL}#host-your-own-copy`;
 export const MIZEN_LICENSE_URL = `${MIZEN_REPO_URL}/blob/main/LICENSE.md`;
 
 export type ProductFeature = {
-  id:
-    | "import"
-    | "servings"
-    | "units"
-    | "prep-notes"
-    | "free"
-    | "edit"
-    | "share"
-    | "favorites"
-    | "link";
+  id: "import" | "servings" | "units" | "prep-notes" | "edit" | "link";
   title: string;
   body: string;
 };
@@ -41,11 +32,6 @@ export const PRODUCT_FEATURES: ProductFeature[] = [
     body: "Switch between metric and imperial, and between \u00b0F and \u00b0C.",
   },
   {
-    id: "free",
-    title: "Free, no account",
-    body: "Nothing to sign up for. Your recipes stay in the browser.",
-  },
-  {
     id: "prep-notes",
     title: "Prep notes",
     body: "See what to chop, soak, or preheat before you start cooking.",
@@ -54,16 +40,6 @@ export const PRODUCT_FEATURES: ProductFeature[] = [
     id: "edit",
     title: "Make it your own",
     body: "Swap an ingredient, fix an amount, or add a note for next time.",
-  },
-  {
-    id: "share",
-    title: "Share it with friends",
-    body: "Pick who gets tonight\u2019s dinner and send the recipe their way.",
-  },
-  {
-    id: "favorites",
-    title: "Favorites and search",
-    body: "Heart the keepers and find any saved recipe with \u2318K.",
   },
   {
     id: "link",
@@ -93,27 +69,8 @@ export const PRODUCT_COPY = {
 /** Draft section: what Mizen is, who it is for, and why to use it. */
 export const HOME_COOKS_COPY = {
   heading: "Made for people who cook at home",
-  body: "Keep the recipes you love in one place, then take each one from the cutting board to the table.",
-  moments: [
-    {
-      id: "prep",
-      title: "Prep first",
-      body: "Open the Prep tab and check off each ingredient as you set it out.",
-    },
-    {
-      id: "cook",
-      title: "Then cook",
-      body: "Take your phone to the stove and follow the Cook tab, one step at a time.",
-    },
-    {
-      id: "keep",
-      title: "Keep every recipe here",
-      body: "Weeknight standbys and family favorites, all in one library.",
-    },
-  ],
+  body: "Check off each ingredient as you set it out, then switch to Cook and follow the steps one at a time.",
 } as const;
-
-export type HomeCooksMoment = (typeof HOME_COOKS_COPY.moments)[number];
 
 /**
  * Draft section for the MCP server, in terms of what it lets people do.
@@ -122,20 +79,6 @@ export type HomeCooksMoment = (typeof HOME_COOKS_COPY.moments)[number];
 export const ASSISTANT_COPY = {
   heading: "Ask your recipes a question",
   body: "Connect Mizen to your AI chat, then type @mizen to bring your recipes into the conversation.",
-  uses: [
-    {
-      title: "Ask about a recipe",
-      body: "Find out what you can make ahead, or what a step means.",
-    },
-    {
-      title: "Cook with what you have",
-      body: "Say what\u2019s in the fridge and have the recipe adjusted to match.",
-    },
-    {
-      title: "Keep the changes",
-      body: "The new version is saved in Mizen, not lost in a chat.",
-    },
-  ],
   demo: {
     earlier: {
       ask: "Can I make the orzo soup ahead?",
