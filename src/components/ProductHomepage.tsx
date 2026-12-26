@@ -249,9 +249,11 @@ export function ProductHomepage({
 
       {/* Content sits above the sky layer. */}
       <div className="relative flex flex-1 flex-col">
+        {/* Fills the screen. The top padding is the header's 56px more than the bottom, so the
+            content centers in the space under the header. */}
         <section
           className={cn(
-            "flex min-h-[92svh] flex-col items-center justify-center pb-16 pt-28 text-center",
+            "flex min-h-svh flex-col items-center justify-center pb-14 pt-28 text-center",
             PAGE_X
           )}
         >
